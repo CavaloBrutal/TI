@@ -37,8 +37,8 @@ Documentação: https://formspree.io/html/
 ## Projetos
 
 - **Gato Fofucho**: loja individual em PHP, MySQL, HTML, CSS, JavaScript e Bootstrap. Repositório: https://github.com/CavaloBrutal/gato-fofucho
-- **Miltinho Manager**: projeto em grupo de Kauã Davi, Gustavo Gonsaga e Roger Miguel. Código Java com Swing, Spring Boot, JPA e H2 em [projetos/miltinho-manager](projetos/miltinho-manager), com cópia em ZIP para baixar. A captura da galeria é da versão web complementar no Base44, separada do programa Java.
-- **IA Academy**: portal educativo em grupo, com Python, Flask e SQLAlchemy. Código em [projetos/ia-academy](projetos/ia-academy), com cópia em ZIP para baixar. A captura mostra a interface do arquivo aluno.html aberto localmente, com gráficos vazios, sem comprovar conexão da página com o backend. O arquivo legado usuarios.txt foi omitido da cópia para não distribuir dados de acesso.
+- **Miltinho Manager**: projeto em grupo de Kauã Davi, Gustavo Gonsaga e Roger Miguel. Cópia pública do código Java com Swing, Spring Boot, JPA e H2 em [projetos/miltinho-manager](projetos/miltinho-manager), com cópia em ZIP para baixar. A captura da galeria é da versão web complementar no Base44, separada do programa Java.
+- **IA Academy**: portal educativo em grupo, com Python, Flask e SQLAlchemy. Código em [projetos/ia-academy](projetos/ia-academy), com cópia em ZIP para baixar. A captura mostra a interface do arquivo aluno.html aberto localmente, com gráficos vazios, sem comprovar conexão da página com o backend. O arquivo legado usuarios.txt foi omitido e os valores padrão de credenciais foram removidos das cópias públicas. Miltinho usa DB_USER, DB_PASS e MILTINHO_ADMIN_PASSWORD do ambiente; IA Academy exige SECRET_KEY. Os originais enviados pelo aluno não foram alterados.
 
 As três capturas e a foto pessoal foram fornecidas pelo aluno e mantidas sem alterações. Os exercícios originais de HTML e CSS das aulas também estão disponíveis em projetos/formulario e projetos/flexbox. Os arquivos originais enviados pelo aluno foram preservados.
 

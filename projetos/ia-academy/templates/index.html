@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IA Academy - Portal</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: #0b0a1a;
+            --accent-cyan: #00f2ff;
+            --accent-purple: #6a11cb;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: white;
+            font-family: 'Urbanist', sans-serif;
+            overflow-x: hidden;
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        .bg-curves {
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(circle at 10% 20%, rgba(0, 242, 255, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(106, 17, 203, 0.05) 0%, transparent 50%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .navbar {
+            background: transparent;
+            padding: 20px 0;
+        }
+
+        .navbar-brand {
+            letter-spacing: 2px;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.7) !important;
+            margin: 0 15px;
+            font-weight: 500;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-cyan) !important;
+        }
+
+        .btn-outline-cyan {
+            border: 2px solid var(--accent-cyan);
+            color: white;
+            border-radius: 20px;
+            padding: 5px 20px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .btn-outline-cyan:hover {
+            background: var(--accent-cyan);
+            color: black;
+        }
+
+        .btn-cyan {
+            background: var(--accent-cyan);
+            color: black;
+            border-radius: 20px;
+            padding: 7px 20px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .btn-cyan:hover {
+            box-shadow: 0 0 15px rgba(0, 242, 255, 0.5);
+            color: black;
+        }
+
+        .hero-section {
+            text-align: center;
+            padding: 60px 0 20px;
+        }
+
+        .hero-title {
+            font-size: clamp(2.3rem, 7vw, 5rem);
+            font-weight: 800;
+            letter-spacing: clamp(1px, 1vw, 5px);
+            margin-bottom: 0;
+        }
+
+        .hero-url {
+            color: var(--accent-purple);
+            letter-spacing: clamp(2px, 1.5vw, 10px);
+            margin-top: -5px;
+            font-weight: bold;
+            font-size: clamp(0.8rem, 2vw, 1.2rem);
+            overflow-wrap: anywhere;
+        }
+
+        .stat-circle {
+            width: 140px;
+            height: 140px;
+            flex: 0 0 140px;
+            border-radius: 50%;
+            border: 3px solid rgba(0, 242, 255, 0.1);
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 15px;
+            position: relative;
+            background: rgba(255, 255, 255, 0.01);
+        }
+
+        .stat-circle::after {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border-radius: 50%;
+            border: 3px solid var(--accent-cyan);
+            border-bottom-color: transparent;
+            border-left-color: transparent;
+            pointer-events: none;
+        }
+
+        .stat-number {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 2px;
+        }
+
+        .login-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            padding: 40px;
+            margin-top: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .form-label {
+            font-weight: 500;
+            color: #ccc;
+        }
+
+        .form-control,
+        .form-select {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 12px;
+            padding: 12px;
+        }
+
+        .form-control::placeholder {
+            color: #888899;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 10px rgba(0, 242, 255, 0.2);
+        }
+
+        .form-select option {
+            background: #121026;
+            color: white;
+        }
+
+        .btn-primary-ia {
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+            border: none;
+            color: white;
+            padding: 14px;
+            border-radius: 12px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-primary-ia:hover {
+            opacity: 0.9;
+            box-shadow: 0 5px 20px rgba(0, 242, 255, 0.3);
+            color: white;
+        }
+
+        .alert {
+            border-radius: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        @media (max-width: 767px) {
+            .navbar {
+                padding: 15px 0;
+            }
+
+            .hero-section {
+                padding-top: 40px;
+            }
+
+            .stat-circle {
+                width: 115px;
+                height: 115px;
+                flex-basis: 115px;
+                margin: 5px;
+            }
+
+            .stat-number {
+                font-size: 1.4rem;
+            }
+
+            .stat-label {
+                font-size: 0.65rem;
+            }
+
+            .login-card {
+                padding: 25px 20px;
+                margin-top: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="bg-curves"></div>
+
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand fw-bold text-white" href="/">
+            IA ACADEMY
+        </a>
+
+        <button
+            class="navbar-toggler navbar-dark"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav"
+            aria-controls="navbarNav"
+            aria-expanded="false"
+            aria-label="Abrir menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link text-white fw-bold" href="/cursos">Cursos</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/sobre">Sobre nós</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/contato">Contato</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/aluno">Dados do Aluno</a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="d-none d-lg-flex align-items-center">
+            
+                <span class="text-white fw-semibold me-3">
+                    
+                </span>
+                <a href="/logout" class="btn-outline-cyan">Sair</a>
+            
+                <a href="/cadastro" class="btn-outline-cyan me-2">Cadastrar-se</a>
+                <a href="/" class="btn-cyan">Entrar</a>
+            
+        </div>
+    </div>
+</nav>
+
+<main class="container">
+
+    <section class="hero-section">
+        <h1 class="hero-title">IA ACADEMY</h1>
+        <p class="hero-url">WWW.IAACADEMY.COM</p>
+
+        <div class="mt-5 d-flex justify-content-center align-items-center flex-wrap gap-3">
+            <div class="stat-circle">
+                <span class="stat-number">10k+</span>
+                <span class="stat-label">Alunos</span>
+            </div>
+
+            <div class="stat-circle">
+                <span class="stat-number">500+</span>
+                <span class="stat-label">Cursos</span>
+            </div>
+
+            <div class="stat-circle">
+                <span class="stat-number">15k+</span>
+                <span class="stat-label">Conquistas</span>
+            </div>
+        </div>
+
+        <a
+            href="/cursos"
+            class="btn mt-5 px-4 py-2"
+            style="border-radius:25px;border:2px solid var(--accent-cyan);color:var(--accent-cyan);font-weight:bold;background:transparent;text-decoration:none;display:inline-block;">
+            Explorar cursos
+        </a>
+    </section>
+
+    <section class="row justify-content-center pb-5">
+        <div class="col-md-6 col-lg-5">
+            <div class="login-card">
+
+                <h2 class="text-center mb-4 fw-bold">Acesse sua conta</h2>
+
+                
+                            <div
+                                class="alert alert-{{ category }} alert-dismissible fade show bg-dark text-light border-secondary"
+                                role="alert">
+                                {{ message }}
+                                <button
+                                    type="button"
+                                    class="btn-close btn-close-white"
+                                    data-bs-dismiss="alert"
+                                    aria-label="Fechar">
+                                </button>
+                            </div>
+                        
+
+                <form method="POST" action="{{ url_for('home') }}">
+
+                    <div class="mb-3">
+                        <label for="email" class="form-label">E-mail</label>
+                        <input
+                            type="email"
+                            name="email"
+                            id="email"
+                            class="form-control"
+                            placeholder="seu@email.com"
+                            autocomplete="email"
+                            required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="senha" class="form-label">Senha</label>
+                        <input
+                            type="password"
+                            name="senha"
+                            id="senha"
+                            class="form-control"
+                            placeholder="Digite sua senha"
+                            autocomplete="current-password"
+                            required>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="perfil" class="form-label">Tipo de acesso</label>
+                        <select name="perfil" id="perfil" class="form-select" required>
+                            <option value="aluno" selected>Aluno</option>
+                            <option value="professor">Professor</option>
+                            <option value="visitante">Visitante</option>
+                        </select>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary-ia w-100">
+                            Entrar
+                        </button>
+                    </div>
+
+                    <p class="text-center mt-4 mb-0" style="color:#aaa;">
+                        Ainda não tem uma conta?
+                        <a href="/cadastro" style="color:var(--accent-cyan);text-decoration:none;">
+                            Cadastre-se
+                        </a>
+                    </p>
+
+                </form>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

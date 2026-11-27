@@ -1,0 +1,30 @@
+:root { --azul: #224b72; --texto: #253343; }
+html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+body { color: var(--texto); background: #f7f9fb; font-size: 1rem; }
+a { color: var(--azul); }
+.cabecalho { background: #fff; border-bottom: 1px solid #dfe5eb; }
+.marca { font-size: 1.25rem; font-weight: 700; text-decoration: none; }
+nav a { text-decoration: none; font-size: .95rem; }
+.abertura { padding-block: 55px; }
+.abertura h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 700; max-width: 650px; }
+.abertura p { max-width: 590px; line-height: 1.7; }
+.retrato { width: 200px; height: 200px; border-radius: 50%; background: #dce7f2; object-fit: cover; }
+.iniciais { font-size: 4rem; font-weight: 700; color: var(--azul); display: grid; place-items: center; }
+section[id] { margin-bottom: 44px; }
+.secao-titulo { font-size: 1.65rem; font-weight: 700; margin-bottom: 12px; }
+.card { border: 1px solid #dfe5eb; border-radius: 10px; }
+.card h3 { font-size: 1.15rem; }
+.card p { line-height: 1.65; }
+.card .fonte { font-size: .875rem; }
+.projeto img { height: 190px; object-fit: contain; width: 100%; background: #e7edf4; }
+.projeto-fundo { min-height: 130px; background: #e7edf4; padding: 24px; font-size: 1.4rem; font-weight: 700; display: grid; place-items: center; }
+.btn-primary { --bs-btn-bg: #224b72; --bs-btn-border-color: #224b72; --bs-btn-hover-bg: #193b5a; --bs-btn-hover-border-color: #193b5a; --bs-btn-active-bg: #193b5a; --bs-btn-active-border-color: #193b5a; }
+.contato, .area-mensagens { background: #fff; padding: 24px; border: 1px solid #dfe5eb; border-radius: 10px; }
+.mensagem { border-bottom: 1px solid #dfe5eb; padding-block: 20px; overflow-wrap: anywhere; }
+.texto-mensagem { white-space: pre-wrap; }
+.rodape { border-top: 1px solid #dfe5eb; font-size: .9rem; background: #fff; }
+.form-control:focus { border-color: #547a9d; box-shadow: 0 0 0 .2rem #224b7220; }
+.form-select { appearance: none; padding-right: 2rem; background-position: right .8rem center; }
+[hidden] { display: none !important; }
+@media (min-width: 768px) { .contato, .area-mensagens { padding: 32px; } }
+@media (max-width: 575px) { .abertura { padding-block: 32px; } .retrato { width: 140px; height: 140px; } }

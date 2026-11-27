@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IA Academy - Dashboard Analytics</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <style>
+        :root {
+            --bg-color: #0b0a1a;
+            --card-bg: #16152a;
+            --accent-cyan: #00f2ff;
+            --accent-purple: #6a11cb;
+            --text-dim: #888899;
+        }
+        body { background-color: var(--bg-color); color: white; font-family: 'Urbanist', sans-serif; margin: 0; padding: 0; min-height: 100vh; }
+        .navbar-custom { background-color: #090816; border-bottom: 1px solid rgba(255, 255, 255, 0.05); padding: 20px 0; }
+        .navbar-custom .nav-link { color: rgba(255, 255, 255, 0.7) !important; margin: 0 15px; font-weight: 500; transition: 0.3s; text-decoration: none; }
+        .navbar-custom .nav-link:hover, .navbar-custom .nav-link.active { color: var(--accent-cyan) !important; }
+        .btn-cadastro-nav { border: 2px solid var(--accent-cyan); color: white; border-radius: 20px; padding: 5px 20px; font-weight: 500; text-decoration: none; transition: 0.3s; display: inline-block; background: transparent; }
+        .btn-cadastro-nav:hover { background: var(--accent-cyan); color: black; }
+        .btn-entrar-nav { background: var(--accent-cyan); color: black; border-radius: 20px; padding: 7px 20px; font-weight: bold; text-decoration: none; transition: 0.3s; display: inline-block; }
+        .btn-entrar-nav:hover { box-shadow: 0 0 15px rgba(0, 242, 255, 0.5); }
+        .dashboard-header { padding: 40px 0 20px; }
+        .dash-title { font-weight: 800; font-size: 2.5rem; margin: 0; }
+        .dash-subtitle { color: var(--text-dim); font-size: 1.05rem; margin-top: 5px; }
+        .kpi-card { background: var(--card-bg); border-radius: 18px; padding: 22px; border: 1px solid rgba(255, 255, 255, 0.05); display: flex; align-items: center; gap: 18px; height: 100%; }
+        .kpi-icon { width: 50px; height: 50px; border-radius: 14px; background: rgba(0, 242, 255, 0.1); color: var(--accent-cyan); display: flex; align-items: center; justify-content: center; font-size: 1.6rem; }
+        .kpi-value { font-size: 1.7rem; font-weight: 800; display: block; line-height: 1.1; }
+        .kpi-label { font-size: 0.8rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; }
+        .chart-card { background: var(--card-bg); border-radius: 20px; padding: 30px; border: 1px solid rgba(255, 255, 255, 0.05); height: 100%; }
+        .chart-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 25px; display: block; letter-spacing: 0.5px; }
+        .chart-wrap { position: relative; height: 200px; }
+        .prog-item { margin-bottom: 20px; }
+        .prog-info { display: flex; justify-content: space-between; font-size: 0.95rem; margin-bottom: 8px; font-weight: 500; }
+        .progress-dark { background: rgba(255, 255, 255, 0.05); height: 10px; border-radius: 10px; overflow: hidden; }
+        .progress-fill { background: linear-gradient(90deg, var(--accent-purple), var(--accent-cyan)); height: 100%; border-radius: 10px; }
+        .table-custom { color: white; margin: 0; }
+        .table-custom th { color: var(--text-dim); font-size: 0.85rem; text-transform: uppercase; border: none; padding-bottom: 15px; }
+        .table-custom td { border-color: rgba(255, 255, 255, 0.04); vertical-align: middle; font-size: 0.95rem; padding: 16px 10px; }
+        .status-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-right: 10px; }
+        .user-avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--accent-purple); display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: bold; margin-right: 12px; border: 1px solid rgba(255, 255, 255, 0.1); }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand navbar-custom">
+    <div class="container">
+        <a class="navbar-brand fw-bold text-white" href="/">IA ACADEMY</a>
+        <div class="collapse navbar-collapse justify-content-center">
+            <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link" href="/cursos">Cursos</a></li>
+                <li class="nav-item"><a class="nav-link" href="/sobre">Sobre nós</a></li>
+                <li class="nav-item"><a class="nav-link" href="/contato">Contato</a></li>
+                <li class="nav-item"><a class="nav-link active fw-bold" href="/aluno">Dados do Aluno</a></li>
+            </ul>
+        </div>
+        <div class="d-flex">
+           
+            <span class="text-white fw-semibold me-3 align-self-center"></span>
+            <a href="/logout" class="btn-cadastro-nav">Sair</a>
+            
+            <a href="/cadastro" class="btn-cadastro-nav me-2">Cadastrar-se</a>
+            <a href="/" class="btn-entrar-nav">Entrar</a>
+          
+        </div>
+    </div>
+</nav>
+
+<div class="container pb-5">
+    <div class="dashboard-header">
+        <h2 class="dash-title">Dados e Estatísticas</h2>
+        <p class="dash-subtitle">Painel de controle institucional.</p>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="kpi-card">
+                <div class="kpi-icon"><i class="bi bi-people-fill"></i></div>
+                <div><span class="kpi-label">Alunos Cadastrados</span><span class="kpi-value" id="kpiAlunos">--</span></div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="kpi-card">
+                <div class="kpi-icon"><i class="bi bi-mortarboard-fill"></i></div>
+                <div><span class="kpi-label">Taxa Conclusão</span><span class="kpi-value">87%</span></div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="kpi-card">
+                <div class="kpi-icon"><i class="bi bi-star-fill"></i></div>
+                <div><span class="kpi-label">Satisfação</span><span class="kpi-value">4.8 / 5</span></div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="kpi-card">
+                <div class="kpi-icon"><i class="bi bi-journal-code"></i></div>
+                <div><span class="kpi-label">Cursos Ativos</span><span class="kpi-value" id="kpiCursos">--</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-7">
+            <div class="chart-card">
+                <span class="chart-title">Novos Alunos por Trimestre</span>
+                <div class="chart-wrap"><canvas id="chartTrimestre"></canvas></div>
+            </div>
+        </div>
+        
+        <div class="col-md-5">
+            <div class="chart-card">
+                <span class="chart-title">Cursos por Nível</span>
+                <div class="chart-wrap"><canvas id="chartNivel"></canvas></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-4">
+            <div class="chart-card text-center">
+                <span class="chart-title text-start">Distribuição por Perfil</span>
+                <div class="chart-wrap"><canvas id="chartPerfil"></canvas></div>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div class="chart-card">
+                <span class="chart-title">Métricas de Engajamento Global</span>
+                <div class="prog-item">
+                    <div class="prog-info"><span>Exercícios Práticos</span><span>92%</span></div>
+                    <div class="progress-dark"><div class="progress-fill" style="width: 92%"></div></div>
+                </div>
+                <div class="prog-item">
+                    <div class="prog-info"><span>Média do IQ Index</span><span>78%</span></div>
+                    <div class="progress-dark"><div class="progress-fill" style="width: 78%"></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+    // Tema escuro padrão para todos os gráficos
+    Chart.defaults.color = '#888899';
+    Chart.defaults.font.family = "'Urbanist', sans-serif";
+    Chart.defaults.borderColor = 'rgba(255, 255, 255, 0.06)';
+
+    const CYAN = '#00f2ff', PURPLE = '#6a11cb', DEEP_PURPLE = '#3c096c';
+
+    fetch('/api/dashboard/stats', { headers: { 'Accept': 'application/json' } })
+        .then(function (resp) {
+            if (!resp.ok) { throw new Error('HTTP ' + resp.status); }
+            return resp.json();
+        })
+        .then(function (dados) {
+            document.getElementById('kpiAlunos').textContent = dados.total_alunos.toLocaleString('pt-BR');
+            document.getElementById('kpiCursos').textContent = dados.cursos_ativos.toLocaleString('pt-BR');
+
+            // Linha: novos alunos por trimestre
+            const ctxTri = document.getElementById('chartTrimestre').getContext('2d');
+            const grad = ctxTri.createLinearGradient(0, 0, 0, 200);
+            grad.addColorStop(0, 'rgba(0, 242, 255, 0.25)');
+            grad.addColorStop(1, 'rgba(0, 242, 255, 0)');
+            new Chart(ctxTri, {
+                type: 'line',
+                data: {
+                    labels: dados.cadastros_por_trimestre.labels,
+                    datasets: [{
+                        label: 'Novos alunos',
+                        data: dados.cadastros_por_trimestre.valores,
+                        borderColor: CYAN, backgroundColor: grad, fill: true,
+                        tension: 0.4, borderWidth: 4, pointBackgroundColor: CYAN
+                    }]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+                }
+            });
+
+            // Barras: cursos por nível
+            new Chart(document.getElementById('chartNivel'), {
+                type: 'bar',
+                data: {
+                    labels: Object.keys(dados.cursos_por_nivel),
+                    datasets: [{
+                        label: 'Cursos',
+                        data: Object.values(dados.cursos_por_nivel),
+                        backgroundColor: PURPLE, hoverBackgroundColor: CYAN, borderRadius: 6
+                    }]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+                }
+            });
+
+            // Rosca: distribuição por perfil
+            const nomes = { aluno: 'Alunos', professor: 'Professores', visitante: 'Visitantes' };
+            const perfis = Object.keys(dados.distribuicao_perfil);
+            new Chart(document.getElementById('chartPerfil'), {
+                type: 'doughnut',
+                data: {
+                    labels: perfis.map(function (p) { return nomes[p] || p; }),
+                    datasets: [{
+                        data: perfis.map(function (p) { return dados.distribuicao_perfil[p]; }),
+                        backgroundColor: [CYAN, PURPLE, DEEP_PURPLE], borderWidth: 0
+                    }]
+                },
+                options: {
+                    maintainAspectRatio: false, cutout: '65%',
+                    plugins: { legend: { position: 'bottom', labels: { color: '#ffffff' } } }
+                }
+            });
+        })
+        .catch(function (erro) {
+            console.error('Falha ao carregar estatísticas do dashboard:', erro);
+        });
+</script>
+</body>
+</html>
+
